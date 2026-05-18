@@ -1,13 +1,13 @@
 # Spec Claw Persistence Flow
 
 ## Problem
-Spec Claw needs a small, focused validation spec for persistence commands after a spec draft exists, without retesting creation-flow behavior or expanding into implementation, Telegram delivery, or runtime configuration changes.
+Spec Claw needs a small, focused validation spec for persistence commands after a spec draft exists, without retesting creation-flow behavior or expanding into implementation, real Telegram document attachment delivery, or runtime configuration changes.
 
 ## Goals
 - Confirm Spec Claw can save a drafted Markdown spec with `/spec save <slug>`.
 - Confirm the saved Markdown exists in the specs workspace.
 - Confirm `/spec list` shows the saved spec.
-- Confirm `/spec open <slug>` retrieves the saved spec content.
+- Confirm `/spec open <slug>` retrieves the saved spec content or a concise retrievable representation.
 
 ## Non-goals
 - Validating `/brainstorm` behavior.
@@ -24,11 +24,11 @@ Spec Claw needs a small, focused validation spec for persistence commands after 
 - Spec Claw must confirm whether the save succeeded or failed without implying user backend/file-system access is required.
 - Spec Claw must accept `/spec list` and return a concise list that includes the saved spec.
 - Spec Claw must accept `/spec open <slug>` and return the saved spec content or a concise retrievable representation of it.
-- Spec Claw must keep this validation limited to persistence commands and must not invoke implementation handoff or Telegram document delivery behavior.
+- Spec Claw must keep this validation limited to persistence commands and must not invoke implementation handoff or real Telegram document attachment delivery.
 
 ## Acceptance criteria
-- Given a reviewable Markdown spec draft exists and the user sends `/spec save persistence-test`, when the save succeeds, then a Markdown spec for `persistence-test` exists in the specs workspace and Spec Claw confirms the save.
-- Given the `persistence-test` spec has been saved, when the user sends `/spec list`, then Spec Claw returns a list that includes `persistence-test` or its runtime-defined saved-spec filename.
+- Given a reviewable Markdown spec draft exists and `persistence-test` is not already used, when the user runs `/spec save persistence-test`, then Spec Claw writes a Markdown file to the specs workspace and confirms the save.
+- Given the spec has been saved, when the user runs `/spec list`, then the response includes a runtime-defined identifier for the saved spec, such as slug, filename, title, or a combination, sufficient for the user to identify and open it.
 - Given the `persistence-test` spec has been saved, when the user sends `/spec open persistence-test`, then Spec Claw returns the saved spec content or a concise retrievable representation that matches the saved Markdown spec.
 - Given the user only exercises `/spec save <slug>`, `/spec list`, and `/spec open <slug>`, then Spec Claw does not retest `/brainstorm` or `/spec new`, does not initiate implementation handoff, and does not attempt real Telegram document attachment delivery.
 - Given persistence validation is being performed, then success does not depend on the user having backend or file-system access.
