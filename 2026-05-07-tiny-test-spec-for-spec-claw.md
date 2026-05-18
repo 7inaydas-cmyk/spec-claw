@@ -23,7 +23,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log.
 - Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
 - Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
-- When the user says they cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
+- When the user says they cannot access backend files and requests a Telegram document, and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
   ```markdown
   BEGIN_MARKDOWN_SPEC
 
@@ -66,3 +66,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Functional requirements now explicitly require complete default-template section coverage to match the acceptance criteria.
 - Decision log is an additional required tracking section for this tiny test, not part of the default-template section list.
 - Inline fallback responds to a user-stated backend-access constraint; Spec Claw does not test backend or file-system access in this tiny spec.
+- Inline fallback is triggered by a user-stated backend-access constraint plus a Telegram document request; backend-access statements alone do not trigger fallback.
