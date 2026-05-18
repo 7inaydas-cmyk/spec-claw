@@ -5,7 +5,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 
 ## Goals
 - Confirm Spec Claw starts the spec creation flow from `/brainstorm` or `/spec new`.
-- Confirm it asks at least one targeted clarifying question.
+- Confirm it asks one targeted clarifying question before drafting the spec.
 - Confirm it creates a small spec using the default template.
 - Confirm the spec includes Open questions and Decision log tracking.
 
@@ -75,3 +75,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - This tiny test covers only `/brainstorm` and `/spec new`; the broader Telegram command surface remains out of scope.
 - Fallback unavailability is scoped to Telegram document attachment availability in this runtime.
 - Functional fallback unavailability is scoped to this runtime, not Telegram generally.
+- This tiny test validates exactly one targeted clarifying question before the spec draft; multi-question grilling is out of scope.
