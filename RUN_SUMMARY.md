@@ -41,3 +41,30 @@ Final reviewed boundary:
 - open returns saved spec content or a concise retrievable representation
 - duplicate slug behavior remains an Open question; test uses a known-unused slug
 - "/brainstorm", "/spec new", implementation handoff, backend/file-system access by user, real Telegram document attachment delivery, full command-surface testing, and runtime code/config changes out of scope
+
+## Live Persistence Flow Test
+
+Test date: 2026-05-18
+
+Reviewed spec: `/workspace/specs/2026-05-18-spec-claw-persistence-flow.md`
+
+Reviewed tag: `persistence-spec-reviewed-v1`
+
+Tested commands and observed results:
+
+- `/spec save persistence-test-2026-05-18`
+  - Observed result: saved Markdown file exists at `/workspace/specs/2026-05-18-persistence-test-2026-05-18.md`.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- `/spec list`
+  - Observed result: list included `2026-05-18-persistence-test-2026-05-18.md` as a runtime-defined saved-spec identifier.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- `/spec open persistence-test-2026-05-18`
+  - Observed result: opened saved Markdown content matching the saved draft, beginning with `# Spec Claw Persistence Flow`.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+
+Overall pass/fail result: PASS.
+
+Follow-up issues: None.
