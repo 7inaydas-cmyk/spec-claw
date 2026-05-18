@@ -19,7 +19,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 ## Functional requirements
 - Spec Claw must accept a short idea via `/brainstorm` or `/spec new`.
 - Spec Claw must refine the idea into a clear problem statement.
-- Spec Claw must ask a targeted clarifying question before drafting requirements.
+- Spec Claw must ask a targeted clarifying question before drafting the spec.
 - Spec Claw must produce a concise, reviewable spec chunk.
 - Spec Claw must include Open questions and Decision log sections.
 - If the user cannot access backend files and document attachment is unavailable, Spec Claw must provide the spec inline using:
@@ -58,3 +58,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - This tiny test requires one targeted clarifying question unconditionally so the clarifying-question behavior is actually verified.
 - `/spec save`, `/spec list`, and `/spec open` are out of scope for this tiny creation-flow test and should be validated by a separate persistence-flow spec if needed.
 - This tiny test validates one reviewable spec chunk; multi-chunk drafting is out of scope.
+- The clarifying question must precede the spec draft, not merely the requirements section.
