@@ -31,7 +31,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
   ```
 
 ## Acceptance criteria
-- Given a short idea, when the user starts brainstorming, then Spec Claw replies with a concise problem statement.
+- Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a concise problem statement.
 - Given the brainstorm has started, when more detail is needed, then Spec Claw asks one targeted clarifying question.
 - Given the user answers the clarifying question, then Spec Claw drafts a small spec chunk containing Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log.
 - Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
@@ -49,3 +49,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - User requested the spec as a Telegram document because they do not have backend access.
 - Telegram document delivery is not part of this tiny test’s success criteria; graceful inline fallback is the tested behavior.
 - Default-template validation requires all default sections plus Decision log; expanded-mode sections remain out of scope.
+- Both `/brainstorm` and `/spec new` are accepted entry points for the tiny spec creation flow and must be covered by acceptance criteria.
