@@ -24,13 +24,16 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
 - Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
 - When the user says they cannot access backend files and requests a Telegram document, and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
-  ```markdown
+  ````markdown
   BEGIN_MARKDOWN_SPEC
 
+  ```markdown
+  # Title
   ...
+  ```
 
   END_MARKDOWN_SPEC
-  ```
+  ````
 
 ## Acceptance criteria
 - Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a clear, concise problem statement that reflects or refines the provided idea.
@@ -68,3 +71,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Inline fallback responds to a user-stated backend-access constraint; Spec Claw does not test backend or file-system access in this tiny spec.
 - Inline fallback is triggered by a user-stated backend-access constraint plus a Telegram document request; backend-access statements alone do not trigger fallback.
 - The tested inline fallback format requires both visible `BEGIN_MARKDOWN_SPEC` / `END_MARKDOWN_SPEC` delimiters and a fenced Markdown block.
+- The fallback format places `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` outside the fenced Markdown block; the fenced block contains only the spec body.
