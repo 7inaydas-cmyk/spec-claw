@@ -14,6 +14,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Testing backend access or file-system access by the user.
 - Building or modifying application code.
 - Testing every Telegram command.
+- Testing `/spec save`, `/spec list`, or `/spec open`; persistence-flow validation belongs in a separate follow-up spec.
 
 ## Functional requirements
 - Spec Claw must accept a short idea via `/brainstorm` or `/spec new`.
@@ -42,7 +43,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Telegram document delivery may be unavailable due to channel or attachment limitations, so this test validates inline fallback instead.
 
 ## Open questions
-- Should this tiny test also validate `/spec save`, `/spec list`, and `/spec open` later?
+- Should a separate follow-up spec validate `/spec save`, `/spec list`, and `/spec open`?
 
 ## Decision log
 - Primary test focus: Spec creation flow.
@@ -55,3 +56,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Decision log tracking means decisions made during the flow must be captured when they exist; an empty section is only acceptable when no decisions have been made.
 - Goals now use entry-point-neutral wording to match the accepted `/brainstorm` and `/spec new` flows.
 - This tiny test requires one targeted clarifying question unconditionally so the clarifying-question behavior is actually verified.
+- `/spec save`, `/spec list`, and `/spec open` are out of scope for this tiny creation-flow test and should be validated by a separate persistence-flow spec if needed.
