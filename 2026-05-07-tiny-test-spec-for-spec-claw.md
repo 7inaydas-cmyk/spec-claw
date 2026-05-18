@@ -51,7 +51,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 
 ## Decision log
 - Primary test focus: Spec creation flow.
-- User requested the spec as a Telegram document because they do not have backend access.
+- User said they could not access backend files and requested the spec as a Telegram document.
 - Telegram document delivery is not part of this tiny test’s success criteria; graceful inline fallback is the tested behavior.
 - Default-template validation requires all default sections plus Decision log; expanded-mode sections remain out of scope.
 - Both `/brainstorm` and `/spec new` are accepted entry points for the tiny spec creation flow and must be covered by acceptance criteria.
