@@ -23,7 +23,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log.
 - Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
 - Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
-- When the user says they cannot access backend files and requests a Telegram document, and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
+- When the user says they cannot access backend files and requests a Telegram document, and Telegram document attachment is unavailable in this runtime, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
   ````markdown
   BEGIN_MARKDOWN_SPEC
 
@@ -74,3 +74,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - The fallback format places `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` outside the fenced Markdown block; the fenced block contains only the spec body.
 - This tiny test covers only `/brainstorm` and `/spec new`; the broader Telegram command surface remains out of scope.
 - Fallback unavailability is scoped to Telegram document attachment availability in this runtime.
+- Functional fallback unavailability is scoped to this runtime, not Telegram generally.
