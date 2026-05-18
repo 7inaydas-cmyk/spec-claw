@@ -39,7 +39,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a clear, concise problem statement that reflects or refines the provided idea.
 - Given the spec creation flow has started, before drafting the spec, Spec Claw asks one targeted clarifying question.
 - Given the user answers the clarifying question, then Spec Claw drafts a concise, reviewable small spec chunk containing the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log, the Open questions section captures at least one unresolved question when uncertainty remains, and the Decision log section captures at least one decision made during the flow when such a decision exists.
-- Given the user says they cannot access backend files and requests a Telegram document, when this runtime cannot attach files, then Spec Claw honestly states the limitation and provides the spec inline with visible `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters around a fenced Markdown block containing the spec body.
+- Given the user says they cannot access backend files and requests a Telegram document, when Telegram document attachment is unavailable in this runtime, then Spec Claw honestly states the limitation and provides the spec inline with visible `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters around a fenced Markdown block containing the spec body.
 
 ## Risks
 - The spec may be too small to validate all Spec Claw behaviors.
@@ -73,3 +73,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - The tested inline fallback format requires both visible `BEGIN_MARKDOWN_SPEC` / `END_MARKDOWN_SPEC` delimiters and a fenced Markdown block.
 - The fallback format places `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` outside the fenced Markdown block; the fenced block contains only the spec body.
 - This tiny test covers only `/brainstorm` and `/spec new`; the broader Telegram command surface remains out of scope.
+- Fallback unavailability is scoped to Telegram document attachment availability in this runtime.
