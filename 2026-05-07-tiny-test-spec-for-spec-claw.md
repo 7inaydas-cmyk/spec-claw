@@ -20,8 +20,9 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must accept a short idea via `/brainstorm` or `/spec new`.
 - Spec Claw must refine the idea into a clear problem statement.
 - Spec Claw must ask a targeted clarifying question before drafting the spec.
-- Spec Claw must produce a concise, reviewable spec chunk.
-- Spec Claw must include Open questions and Decision log sections.
+- Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log.
+- Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
+- Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
 - When the user cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
   ```markdown
   BEGIN_MARKDOWN_SPEC
@@ -62,3 +63,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Honest attachment-limitation disclosure is part of the inline fallback requirement, not only an acceptance check.
 - The spec chunk must be concise and reviewable, not merely structurally complete.
 - Problem-statement acceptance requires reflecting or refining the provided short idea, not merely producing any concise statement.
+- Functional requirements now explicitly require complete default-template section coverage to match the acceptance criteria.
