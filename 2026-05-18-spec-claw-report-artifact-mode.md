@@ -28,10 +28,10 @@ Long Spec Claw outputs can exceed Telegram-safe message length or become hard to
 - Spec Claw must keep report artifact mode limited to long-output delivery behavior and must not change repo-forensics evidence standards or implementation handoff behavior.
 
 ## Acceptance criteria
-- Given a repo-forensics or spec-review report is likely to exceed Telegram-safe length, when Spec Claw prepares the response, then it saves the complete Markdown report under `/workspace/specs/reports/` instead of streaming the full report directly into Telegram.
-- Given a report artifact has been saved, when Spec Claw responds in Telegram, then the response includes a concise summary/index with the artifact path or filename, the main sections covered, and clear chunk retrieval instructions.
-- Given the user requests a specific chunk of a saved report, when Spec Claw returns that chunk, then the response includes visible markers such as `BEGIN_REPORT_CHUNK <n>` and `END_REPORT_CHUNK <n>` around the chunk content.
-- Given a report artifact is saved but no Telegram attachment-delivery tool confirms document delivery, when Spec Claw summarizes the result, then it does not claim that a Telegram document was sent.
+- Given a Spec Claw report is likely to exceed Telegram-safe length or readability limits, when Spec Claw prepares the response, then it saves the complete Markdown report under `/workspace/specs/reports/` instead of streaming the full report directly into Telegram.
+- Given a report artifact has been saved, when Spec Claw responds in Telegram, then the response includes a concise summary/index with the artifact filename or report identifier, the main sections covered, and clear chunk retrieval instructions.
+- Given the user requests a specific chunk of a saved report, when Spec Claw returns that chunk, then the response uses the exact chunk marker format `REPORT_CHUNK n/m`, `BEGIN_CHUNK`, chunk content, and `END_CHUNK`.
+- Given a report artifact is saved but no Telegram attachment-delivery tool confirms document delivery, when Spec Claw summarizes the result, then it does not claim that a Telegram document attachment was sent.
 - Given report artifact mode is active, then Spec Claw does not change the underlying repo-forensics methodology, does not initiate implementation handoff, and does not require backend or file-system access by the user.
 
 ## Risks
