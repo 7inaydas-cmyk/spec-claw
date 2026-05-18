@@ -32,7 +32,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
   ```
 
 ## Acceptance criteria
-- Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a concise problem statement.
+- Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a clear, concise problem statement that reflects or refines the provided idea.
 - Given the spec creation flow has started, before drafting the spec, Spec Claw asks one targeted clarifying question.
 - Given the user answers the clarifying question, then Spec Claw drafts a concise, reviewable small spec chunk containing Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log, the Open questions section captures at least one unresolved question when uncertainty remains, and the Decision log section captures at least one decision made during the flow when such a decision exists.
 - Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
@@ -61,3 +61,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - The clarifying question must precede the spec draft, not merely the requirements section.
 - Honest attachment-limitation disclosure is part of the inline fallback requirement, not only an acceptance check.
 - The spec chunk must be concise and reviewable, not merely structurally complete.
+- Problem-statement acceptance requires reflecting or refining the provided short idea, not merely producing any concise statement.
