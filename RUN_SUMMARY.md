@@ -68,3 +68,38 @@ Tested commands and observed results:
 Overall pass/fail result: PASS.
 
 Follow-up issues: None.
+
+## Live Report Artifact Mode Test
+
+Test date: 2026-05-18
+
+Reviewed spec: `/workspace/specs/2026-05-18-spec-claw-report-artifact-mode.md`
+
+Reviewed tag: `report-artifact-spec-reviewed-v1`
+
+Tested behavior and observed results:
+
+- Long-output report request
+  - Observed result: full Markdown report saved under `/workspace/specs/reports/`.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- Telegram summary/index
+  - Observed result: response used `BEGIN_REPORT_SUMMARY` / `END_REPORT_SUMMARY` and did not stream the full report.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- `/report index`
+  - Observed result: returned report index and retrieval commands.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- `/report chunk 1`
+  - Observed result: returned one chunk using `REPORT_CHUNK n/m`, `BEGIN_CHUNK`, and `END_CHUNK`.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+- Telegram document attachment claim
+  - Observed result: no false claim that a Telegram document attachment was sent.
+  - Result: PASS.
+  - Mismatch/follow-up issue: None.
+
+Overall pass/fail result: PASS.
+
+Follow-up issues: None.
