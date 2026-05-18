@@ -1,0 +1,50 @@
+# Tiny Test Spec for Spec Claw Spec Creation Flow
+
+## Problem
+We need a minimal test spec that verifies Spec Claw can take a short idea, ask a clarifying question, and produce a concise, reviewable spec chunk before saving or implementation.
+
+## Goals
+- Confirm Spec Claw starts with brainstorming for a new idea.
+- Confirm it asks at least one targeted clarifying question.
+- Confirm it creates a small spec using the default template.
+- Confirm the spec includes Open questions and Decision log tracking.
+
+## Non-goals
+- Testing implementation handoff behavior.
+- Testing backend access or file-system access by the user.
+- Building or modifying application code.
+- Testing every Telegram command.
+
+## Functional requirements
+- Spec Claw must accept a short idea via `/brainstorm` or `/spec new`.
+- Spec Claw must refine the idea into a clear problem statement.
+- Spec Claw must ask a targeted clarifying question before drafting requirements.
+- Spec Claw must produce concise, reviewable spec chunks.
+- Spec Claw must include Open questions and Decision log sections.
+- If the user cannot access backend files and document attachment is unavailable, Spec Claw must provide the spec inline using:
+  ```markdown
+  BEGIN_MARKDOWN_SPEC
+
+  ...
+
+  END_MARKDOWN_SPEC
+  ```
+
+## Acceptance criteria
+- Given a short idea, when the user starts brainstorming, then Spec Claw replies with a concise problem statement.
+- Given the brainstorm has started, when more detail is needed, then Spec Claw asks one targeted clarifying question.
+- Given the user answers the clarifying question, then Spec Claw drafts a small spec chunk containing Title, Problem, Goals, Open questions, and Decision log.
+- Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
+
+## Risks
+- The spec may be too small to validate all Spec Claw behaviors.
+- The user may expect implementation even though the flow is spec-only.
+- Telegram document delivery may be unavailable due to channel or attachment limitations, so this test validates inline fallback instead.
+
+## Open questions
+- Should this tiny test also validate `/spec save`, `/spec list`, and `/spec open` later?
+
+## Decision log
+- Primary test focus: Spec creation flow.
+- User requested the spec as a Telegram document because they do not have backend access.
+- Telegram document delivery is not part of this tiny test’s success criteria; graceful inline fallback is the tested behavior.
