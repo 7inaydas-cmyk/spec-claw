@@ -33,7 +33,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 ## Acceptance criteria
 - Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a concise problem statement.
 - Given the spec creation flow has started, when more detail is needed, then Spec Claw asks one targeted clarifying question before drafting the spec.
-- Given the user answers the clarifying question, then Spec Claw drafts a small spec chunk containing Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log.
+- Given the user answers the clarifying question, then Spec Claw drafts a small spec chunk containing Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log, and the Open questions section captures at least one unresolved question when uncertainty remains.
 - Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
 
 ## Risks
@@ -51,3 +51,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Default-template validation requires all default sections plus Decision log; expanded-mode sections remain out of scope.
 - Both `/brainstorm` and `/spec new` are accepted entry points for the tiny spec creation flow and must be covered by acceptance criteria.
 - Clarifying-question behavior applies to the spec creation flow regardless of whether it starts from `/brainstorm` or `/spec new`.
+- Open questions tracking means unresolved uncertainty must be captured when it exists; an empty section is only acceptable when there are no open questions.
