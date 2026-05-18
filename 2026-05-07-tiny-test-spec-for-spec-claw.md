@@ -13,7 +13,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Testing implementation handoff behavior.
 - Testing backend access or file-system access by the user.
 - Building or modifying application code.
-- Testing every Telegram command.
+- Testing the full Telegram command surface beyond `/brainstorm` and `/spec new`.
 - Testing `/spec save`, `/spec list`, or `/spec open`; persistence-flow validation belongs in a separate follow-up spec.
 
 ## Functional requirements
@@ -72,3 +72,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Inline fallback is triggered by a user-stated backend-access constraint plus a Telegram document request; backend-access statements alone do not trigger fallback.
 - The tested inline fallback format requires both visible `BEGIN_MARKDOWN_SPEC` / `END_MARKDOWN_SPEC` delimiters and a fenced Markdown block.
 - The fallback format places `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` outside the fenced Markdown block; the fenced block contains only the spec body.
+- This tiny test covers only `/brainstorm` and `/spec new`; the broader Telegram command surface remains out of scope.
