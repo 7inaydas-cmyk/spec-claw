@@ -4,7 +4,7 @@
 We need a minimal test spec that verifies Spec Claw can take a short idea, ask a clarifying question, and produce a concise, reviewable spec chunk before saving or implementation.
 
 ## Goals
-- Confirm Spec Claw starts with brainstorming for a new idea.
+- Confirm Spec Claw starts the spec creation flow from `/brainstorm` or `/spec new`.
 - Confirm it asks at least one targeted clarifying question.
 - Confirm it creates a small spec using the default template.
 - Confirm the spec includes Open questions and Decision log tracking.
@@ -53,3 +53,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Clarifying-question behavior applies to the spec creation flow regardless of whether it starts from `/brainstorm` or `/spec new`.
 - Open questions tracking means unresolved uncertainty must be captured when it exists; an empty section is only acceptable when there are no open questions.
 - Decision log tracking means decisions made during the flow must be captured when they exist; an empty section is only acceptable when no decisions have been made.
+- Goals now use entry-point-neutral wording to match the accepted `/brainstorm` and `/spec new` flows.
