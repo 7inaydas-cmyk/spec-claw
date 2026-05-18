@@ -23,7 +23,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log.
 - Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
 - Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
-- When the user cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
+- When the user says they cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
   ```markdown
   BEGIN_MARKDOWN_SPEC
 
@@ -36,7 +36,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a clear, concise problem statement that reflects or refines the provided idea.
 - Given the spec creation flow has started, before drafting the spec, Spec Claw asks one targeted clarifying question.
 - Given the user answers the clarifying question, then Spec Claw drafts a concise, reviewable small spec chunk containing the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log, the Open questions section captures at least one unresolved question when uncertainty remains, and the Decision log section captures at least one decision made during the flow when such a decision exists.
-- Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
+- Given the user says they cannot access backend files and requests a Telegram document, when this runtime cannot attach files, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
 
 ## Risks
 - The spec may be too small to validate all Spec Claw behaviors.
@@ -65,3 +65,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Problem-statement acceptance requires reflecting or refining the provided short idea, not merely producing any concise statement.
 - Functional requirements now explicitly require complete default-template section coverage to match the acceptance criteria.
 - Decision log is an additional required tracking section for this tiny test, not part of the default-template section list.
+- Inline fallback responds to a user-stated backend-access constraint; Spec Claw does not test backend or file-system access in this tiny spec.
