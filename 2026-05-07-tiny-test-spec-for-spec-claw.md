@@ -20,7 +20,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must accept a short idea via `/brainstorm` or `/spec new`.
 - Spec Claw must refine the idea into a clear problem statement.
 - Spec Claw must ask a targeted clarifying question before drafting the spec.
-- Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log.
+- Spec Claw must produce a concise, reviewable spec chunk using the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log.
 - Spec Claw must capture unresolved uncertainty in the Open questions section when it exists.
 - Spec Claw must capture decisions made during the flow in the Decision log section when they exist.
 - When the user cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
@@ -35,7 +35,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 ## Acceptance criteria
 - Given a short idea via `/brainstorm` or `/spec new`, when the user starts the spec creation flow, then Spec Claw replies with a clear, concise problem statement that reflects or refines the provided idea.
 - Given the spec creation flow has started, before drafting the spec, Spec Claw asks one targeted clarifying question.
-- Given the user answers the clarifying question, then Spec Claw drafts a concise, reviewable small spec chunk containing Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, Open questions, and Decision log, the Open questions section captures at least one unresolved question when uncertainty remains, and the Decision log section captures at least one decision made during the flow when such a decision exists.
+- Given the user answers the clarifying question, then Spec Claw drafts a concise, reviewable small spec chunk containing the default-template sections: Title, Problem, Goals, Non-goals, Functional requirements, Acceptance criteria, Risks, and Open questions, plus Decision log, the Open questions section captures at least one unresolved question when uncertainty remains, and the Decision log section captures at least one decision made during the flow when such a decision exists.
 - Given the user cannot access backend files and document attachment is unavailable, then Spec Claw honestly states the limitation and provides the spec inline between `BEGIN_MARKDOWN_SPEC` and `END_MARKDOWN_SPEC` delimiters.
 
 ## Risks
@@ -64,3 +64,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - The spec chunk must be concise and reviewable, not merely structurally complete.
 - Problem-statement acceptance requires reflecting or refining the provided short idea, not merely producing any concise statement.
 - Functional requirements now explicitly require complete default-template section coverage to match the acceptance criteria.
+- Decision log is an additional required tracking section for this tiny test, not part of the default-template section list.
