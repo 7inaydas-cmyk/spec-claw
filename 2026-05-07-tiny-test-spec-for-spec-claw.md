@@ -22,7 +22,7 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - Spec Claw must ask a targeted clarifying question before drafting the spec.
 - Spec Claw must produce a concise, reviewable spec chunk.
 - Spec Claw must include Open questions and Decision log sections.
-- If the user cannot access backend files and document attachment is unavailable, Spec Claw must provide the spec inline using:
+- When the user cannot access backend files and Telegram document attachment is unavailable, Spec Claw must honestly state the attachment limitation and provide the spec inline using:
   ```markdown
   BEGIN_MARKDOWN_SPEC
 
@@ -59,3 +59,4 @@ We need a minimal test spec that verifies Spec Claw can take a short idea, ask a
 - `/spec save`, `/spec list`, and `/spec open` are out of scope for this tiny creation-flow test and should be validated by a separate persistence-flow spec if needed.
 - This tiny test validates one reviewable spec chunk; multi-chunk drafting is out of scope.
 - The clarifying question must precede the spec draft, not merely the requirements section.
+- Honest attachment-limitation disclosure is part of the inline fallback requirement, not only an acceptance check.
